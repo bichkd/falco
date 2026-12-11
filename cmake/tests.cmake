@@ -44,3 +44,4 @@ add_test(NAME "FASTQ stdin read error"
 # fastq_stdin::load_next loops indefinitely if the read(2) error is not thrown
 set_tests_properties("FASTQ stdin read error" PROPERTIES TIMEOUT 30)
 add_test(NAME "SAM without optional fields" COMMAND bash test_scripts/sam_notags.sh)
+add_test(NAME "FASTQ stdin buffer size" COMMAND bash test_scripts/fastq_stdin_buffer_size.sh)
