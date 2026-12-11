@@ -10,7 +10,7 @@ outdir=fastq_stdin_out
 if [[ -e "${infile1}" ]]; then
     mkdir -p ${outdir}
     gunzip -c ${infile1} | \
-    ${prog} -o ${outdir} --stdin fq ${name}
+    ${prog} -m 4M -o ${outdir} --stdin fq ${name}
     x=$(md5sum --ignore-missing -c test_data/md5sum.txt | \
             grep "${outdir}" | \
             grep -c "OK$")
