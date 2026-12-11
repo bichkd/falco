@@ -1,6 +1,7 @@
 *
 !CMakeLists.txt
 !config.h.in
+!LICENSE
 !cmake/
 !src/
 !data/

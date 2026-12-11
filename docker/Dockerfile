@@ -4,7 +4,8 @@ ARG ISAL_VERSION=2.32.1
 ARG LIBDEFLATE_VERSION=1.27
 ARG HTSLIB_VERSION=1.25
 
-# g++-16 is only in forky; priority 100 keeps everything not requested with /forky on trixie
+# g++-16 is only in forky; priority 100 keeps everything not requested with /forky on trixie.
+# it is installed after build-essential: in the same transaction apt resolves libc6-dev from forky
 COPY <<EOF /etc/apt/sources.list.d/forky.sources
 Types: deb
 URIs: http://deb.debian.org/debian
@@ -20,7 +21,8 @@ EOF
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
-      ca-certificates curl bzip2 build-essential cmake nasm zlib1g-dev g++-16/forky \
+      ca-certificates curl bzip2 build-essential cmake nasm zlib1g-dev \
+ && apt-get install -y --no-install-recommends g++-16/forky \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /src
@@ -59,7 +61,7 @@ RUN curl -fsSL "https://github.com/samtools/htslib/releases/download/${HTSLIB_VE
 
 WORKDIR /src/falco
 
-COPY CMakeLists.txt config.h.in ./
+COPY CMakeLists.txt config.h.in LICENSE ./
 COPY cmake cmake
 COPY data data
 COPY src src
