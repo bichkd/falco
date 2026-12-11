@@ -1,0 +1,8 @@
+*
+!CMakeLists.txt
+!config.h.in
+!cmake/
+!src/
+!data/
+data/test_data/
+data/test_scripts/
