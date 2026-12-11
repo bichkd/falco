@@ -10,7 +10,7 @@ outdir=sam_stdin_out
 if [[ -e "${infile1}" ]]; then
     mkdir -p ${outdir}
     samtools view -h ${infile1} | \
-    ${prog} -o ${outdir} --stdin sam ${name}
+    ${prog} -m 4M -o ${outdir} --stdin sam ${name}
     x=$(md5sum --ignore-missing -c test_data/md5sum.txt | \
             grep "${outdir}" | \
             grep -c "OK$")
