@@ -21,3 +21,4 @@ c36524a785c41cd0dbd18b23173e88c6  ./fastq_iupac_out/fastq_1_iupac/fastqc_data.tx
 037cb6bad120661ac15ccf6020cb82b1  ./kmers_out/bam_1/fastqc_data.txt
 a6b078d60d45ba2e34edd7cff517b19e  ./kmers_out/fastq_bgzip_1/fastqc_data.txt
 bcf6ed7982eb16b61725bcc823c7eaad  ./kmers_out/fastq_bgzip_2/fastqc_data.txt
+8a141f57a21f8f0f1bbc4b80e3a2ec47  ./sam_notags_out/sam_1/fastqc_data.txt
