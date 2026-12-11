@@ -120,8 +120,8 @@ fastq_stdin::load_next() -> void {
   std::int64_t n{1};
   while (space > 0 && (n = read(0, std::to_address(last), space)) != 0) {
     if (n == -1)
-      std::system_error(std::make_error_code(std::errc(errno)),
-                        "error reading fastq from stdin");
+      throw std::system_error(std::make_error_code(std::errc(errno)),
+                              "error reading fastq from stdin");
     space -= n;
     last += n;
   }

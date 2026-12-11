@@ -61,12 +61,12 @@ estimate_n_reads_fastq(const std::string &filename)
   auto offset = 0L;
   for (auto i = 0; i < n_parts; ++i) {
     if (std::fseek(in.get(), offset, SEEK_SET))
-      std::system_error(std::make_error_code(std::errc(errno)),
-                        "error reading fastq file: " + filename);
+      throw std::system_error(std::make_error_code(std::errc(errno)),
+                              "error reading fastq file: " + filename);
     const auto r = std::fread(std::data(buffer), 1, part_size, in.get());
     if (std::ferror(in.get()))
-      std::system_error(std::make_error_code(std::errc(errno)),
-                        "error reading fastq file: " + filename);
+      throw std::system_error(std::make_error_code(std::errc(errno)),
+                              "error reading fastq file: " + filename);
     n_lines += std::ranges::count(std::span{std::cbegin(buffer), r}, '\n');
     readlen_est += estimate_read_length_fastq_chunk(buffer, r);
     offset += part_size + (i < remainder);
@@ -87,8 +87,8 @@ fastq_file::fastq_file(const std::string &filename,
   buffer(buf_size + min_buf_size),
   in(std::fopen(std::data(filename), "r"), &std::fclose) {
   if (!in)
-    std::system_error(std::make_error_code(std::errc(errno)),
-                      "failed to read file");
+    throw std::system_error(std::make_error_code(std::errc(errno)),
+                            "failed to read file");
 #ifndef __APPLE__
   posix_fadvise(fileno(in.get()), 0, 0, POSIX_FADV_SEQUENTIAL);
 #endif
@@ -160,8 +160,8 @@ fastq_file::load_next() -> void {
   last += static_cast<std::int64_t>(
     std::fread(std::to_address(last), 1, n_bytes, in.get()));
   if (std::ferror(in.get()))
-    std::system_error(std::make_error_code(std::errc(errno)),
-                      "error reading FASTQ file");
+    throw std::system_error(std::make_error_code(std::errc(errno)),
+                            "error reading FASTQ file");
 }
 
 #else  // NOT USE_MMAP_FOR_PLAIN_FASTQ

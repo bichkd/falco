@@ -8,6 +8,7 @@ Checks: "
   modernize-*,
   misc-*,
   portability-*,
+  bugprone-throw-keyword-missing,
   -misc-include-cleaner,
   -misc-use-anonymous-namespace,
   -misc-header-include-cycle,

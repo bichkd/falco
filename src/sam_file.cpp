@@ -21,10 +21,10 @@ sam_file::sam_file(const std::string &filename, const std::int64_t buf_size) :
   buffer(buf_size + min_buf_size),
   in(std::fopen(std::data(filename), "r"), &std::fclose) {
   if (!in)
-    std::system_error(std::make_error_code(std::errc(errno)),
-                      "failed to read file");
+    throw std::system_error(std::make_error_code(std::errc(errno)),
+                            "failed to read file");
   if (!skip_header())
-    std::runtime_error("failed to validate SAM header: " + filename);
+    throw std::runtime_error("failed to validate SAM header: " + filename);
   cursor = std::begin(buffer);
   last = std::begin(buffer);
 }
@@ -108,8 +108,8 @@ sam_file::load_next() -> void {
   last += static_cast<std::int64_t>(
     std::fread(std::to_address(last), 1, n_bytes, in.get()));
   if (std::ferror(in.get()))
-    std::system_error(std::make_error_code(std::errc(errno)),
-                      "error reading SAM file");
+    throw std::system_error(std::make_error_code(std::errc(errno)),
+                            "error reading SAM file");
 }
 
 auto
