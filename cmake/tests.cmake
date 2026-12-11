@@ -39,3 +39,7 @@ add_test(NAME "SAM from stdin" COMMAND bash test_scripts/sam_stdin.sh)
 add_test(NAME "Orig GC content" COMMAND bash test_scripts/fastq_orig_gc.sh)
 add_test(NAME "IUPAC symbols" COMMAND bash test_scripts/fastq_iupac.sh)
 add_test(NAME "IUPAC and orig dups" COMMAND bash test_scripts/iupac_dups.sh)
+add_test(NAME "FASTQ stdin read error"
+  COMMAND bash test_scripts/fastq_stdin_read_error.sh)
+# fastq_stdin::load_next loops indefinitely if the read(2) error is not thrown
+set_tests_properties("FASTQ stdin read error" PROPERTIES TIMEOUT 30)
