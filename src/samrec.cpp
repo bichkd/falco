@@ -103,9 +103,11 @@ samrec::get_next(samrec::pos_t &cursor,
 
   // get the quality scores
   const auto qual_itr = itr;
-  next_delim(itr);
+  // QUAL is the last field when a record has no optional tags
+  itr = std::find_if(itr, end_itr,
+                     [](const auto c) { return c == '\t' || c == '\n'; });
   const auto qual_len = std::distance(qual_itr, itr);
-  if (itr++ == end_itr)
+  if (itr == end_itr)
     return false;
 
   if (qual_len != seq_len && qual_len != 1)
