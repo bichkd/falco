@@ -8,7 +8,7 @@ prog=./falco
 indir=fastq_stdin_read_error_in
 outdir=fastq_stdin_read_error_out
 mkdir -p ${indir}
-msg=$(${prog} -o ${outdir} --stdin fq fastq_stdin_read_error < ${indir} 2>&1)
+msg=$(${prog} -m 4M -o ${outdir} --stdin fq fastq_stdin_read_error < ${indir} 2>&1)
 status=$?
 rm -rf ${indir} ${outdir}
 if [[ "${status}" == "0" ]] || \
