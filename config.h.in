@@ -22,5 +22,5 @@
  */
 
 #define PROJECT_NAME "@PROJECT_NAME@"
-#define VERSION "@PROJECT_VERSION@"
+#define VERSION "@PROJECT_VERSION@-pfizer"
 #define DATADIR "@DATADIR@"

@@ -17,6 +17,7 @@ if [[ -e "${infile1}" ]]; then
     mkdir -p ${outdir}
     samtools view -h -o ${infile2} ${infile1}
     ${prog} -o ${outdir} ${infile2}
+    perl -pi -e 's/-pfizer$// if $. == 1; close ARGV if eof' ${outdir}/*/fastqc_data.txt
     x=$(md5sum --ignore-missing -c test_data/md5sum.txt | \
             grep "${outdir}" | \
             grep -c "OK$")

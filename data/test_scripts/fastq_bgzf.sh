@@ -8,6 +8,7 @@ infile=test_data/fastq_bgzip_1.fq.gz
 outdir=fastq_bgzf_out
 if [[ -e "${infile}" ]]; then
     ${prog} -o ${outdir} ${infile}
+    perl -pi -e 's/-pfizer$// if $. == 1; close ARGV if eof' ${outdir}/*/fastqc_data.txt
     x=$(md5sum --ignore-missing -c test_data/md5sum.txt | \
             grep "${outdir}" | \
             grep -c "OK$")

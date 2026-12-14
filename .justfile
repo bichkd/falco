@@ -4,7 +4,8 @@ cmake_flags := "-DCMAKE_CXX_COMPILER=" + cxx \
   + " -DCMAKE_CXX_FLAGS=-I" + brew + "/include" \
   + " -DCMAKE_EXE_LINKER_FLAGS=-L" + brew + "/lib"
 
-default: build
+default:
+    @just --list
 
 # default CMAKE_BUILD_TYPE=Build is unoptimized and matches CI test jobs
 [arg("release", long, value="true")]

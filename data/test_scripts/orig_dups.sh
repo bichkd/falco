@@ -6,6 +6,7 @@ infile=test_data/bam_1.bam
 outdir=bam_orig_dups_out
 if [[ -e "${infile}" ]]; then
     ${prog} --orig-dups -o ${outdir} ${infile}
+    perl -pi -e 's/-pfizer$// if $. == 1; close ARGV if eof' ${outdir}/*/fastqc_data.txt
     x=$(md5sum --ignore-missing -c test_data/md5sum.txt | \
             grep "${outdir}" | \
             grep -c "OK$")

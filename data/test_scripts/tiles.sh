@@ -8,6 +8,7 @@ infile=test_data/bam_1.bam
 outdir=bam_tiles_out
 if [[ -e "${infile}" ]]; then
     ${prog} --tiles -o ${outdir} ${infile}
+    perl -pi -e 's/-pfizer$// if $. == 1; close ARGV if eof' ${outdir}/*/fastqc_data.txt
     x=$(md5sum --ignore-missing -c test_data/md5sum.txt | \
             grep "${outdir}" | \
             grep -c "OK$")

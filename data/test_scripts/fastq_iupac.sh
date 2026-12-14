@@ -10,6 +10,7 @@ if [[ -e "${infile1}" ]]; then
     # ADS: on the first sequence line, modify all C to K
     gunzip -c ${infile1}| sed -e "2s/C/K/g" > ${outdir}/${infile2}
     ${prog} -o ${outdir} ${outdir}/${infile2}
+    perl -pi -e 's/-pfizer$// if $. == 1; close ARGV if eof' ${outdir}/*/fastqc_data.txt
     x=$(md5sum --ignore-missing -c test_data/md5sum.txt | \
             grep "${outdir}" | \
             grep -c "OK$")
